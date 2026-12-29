@@ -1,5 +1,13 @@
 {
   "values": [
-    "minecraft:desert"
+    "minecraft:desert",
+    {
+      "id": "biomesoplenty:dryland",
+      "required": false
+    },
+    {
+      "id": "biomesoplenty:lush_desert",
+      "required": false
+    }
   ]
 }

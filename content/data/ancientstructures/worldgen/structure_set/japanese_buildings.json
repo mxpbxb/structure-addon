@@ -1,11 +1,23 @@
 {
   "placement": {
     "salt": 25449,
-    "separation": 128,
-    "spacing": 320,
+    "separation": 32,
+    "spacing": 88,
     "spread_type": "triangular",
     "type": "minecraft:random_spread",
-    "frequency": 0.016666666666666666
+    "horizon:exclusion_zone": {
+      "other_sets": [
+        "minecraft:villages",
+        "reccomplex:surface",
+        "generatormods:surface",
+        "generatormods:great_walls",
+        "generatormods:ca_ruins",
+        "generatormods:walled_cities",
+        "ancientstructures:german_buildings"
+      ],
+      "chunk_count": 4,
+      "their_zones": false
+    }
   },
   "structures": [
     {

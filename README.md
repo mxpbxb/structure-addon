@@ -8,7 +8,7 @@ A data-only Horizon mod (`structure_addon`) that brings several old structure an
 - **Generatormods:** its building templates, Great Walls, walled cities with streets, and cellular-automaton ruins on the surface, plus underground cities and dungeons.
 - **Wild Caves:** cave decoration (stalactites, stalagmites, icicles, moss), miner camps and big ore veins. Its diamond veins are left out (since 0.4.1): the game's own diamond ore is unchanged.
 
-Surface structures are very rare: each set spaces its structures 256 to 448 blocks apart, and only one place in 60 of those gets one. Generatormods' structures are 3 times as common as that (one place in 20), and its dungeons and underground cities 3 times as common as before. Its tall maze dungeon is always deep underground (it used to stick out of low ground as a sandstone-coloured tower).
+Surface structures come about as often as villages do, set by set: one place for a Recurrent Complex and one for a Generatormods building in every 44 x 44 chunks, a Great Wall in every 48 x 48, ruins in every 56 x 56, each of the four kinds of Ancient Structures in every 88 x 88 and a walled city in every 128 x 128, none within 4 chunks of a village or of each other. They stand on the mainland only (not in oceans, rivers or caves), in the game's biomes and in Biomes O' Plenty's; `tools/surface.py` holds these numbers and lists. Up to 0.4.3 they were hundreds of times rarer, and the German and Japanese buildings never came at all, as their lists named biomes that are gone. Generatormods' tall maze dungeon is always deep underground (it used to stick out of low ground as a sandstone-coloured tower).
 
 ## Install
 

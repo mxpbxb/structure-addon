@@ -2,10 +2,18 @@
   "placement": {
     "type": "minecraft:random_spread",
     "salt": 731400918,
-    "separation": 160,
-    "spacing": 384,
+    "separation": 18,
+    "spacing": 48,
     "spread_type": "triangular",
-    "frequency": 0.05
+    "horizon:exclusion_zone": {
+      "other_sets": [
+        "minecraft:villages",
+        "reccomplex:surface",
+        "generatormods:surface"
+      ],
+      "chunk_count": 4,
+      "their_zones": false
+    }
   },
   "structures": [
     {
