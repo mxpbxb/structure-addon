@@ -22,6 +22,19 @@ SETS = {
 # No start this close (in chunks) to a village or to a set listed before it.
 APART = 4
 
+# Deserts, badlands and wastelands: the bright, fancy buildings stay out of them, and sand walls and
+# sandstone cities come twice as often, by sets of their own beside the ones above.
+DRY = '''minecraft:desert minecraft:badlands minecraft:eroded_badlands minecraft:wooded_badlands'''.split()
+DRY_MODDED = '''biomesoplenty:wasteland biomesoplenty:wasteland_steppe biomesoplenty:lush_desert biomesoplenty:dryland'''.split()
+NOT_DRY = ['generatormods:has_structure/tower_dungeon_wizards', 'reccomplex:has_structure/joker_tower', 'reccomplex:has_structure/elven_pond']
+# set: (as often as, salt, {structure: weight})
+DRY_SETS = {
+    'generatormods/dry_walls': ('generatormods/great_walls', 731400938, {
+        'wall_sandstone_wall': 5, 'wall_asiatic_wall': 2, 'wall_sandstone_wall_castle_defenders': 1}),
+    'generatormods/dry_cities': ('generatormods/walled_cities', 731400939, {
+        'city_sandstone_city': 2, 'city_ruined_sandstone_city': 1}),
+}
+
 # The mainland: the overworld but its oceans, rivers and caves (and no other dimension's biomes).
 LAND = '''mushroom_fields stony_shore swamp mangrove_swamp snowy_slopes snowy_plains snowy_beach
 windswept_gravelly_hills grove windswept_hills snowy_taiga windswept_forest taiga plains meadow beach forest
@@ -109,6 +122,22 @@ def apply(out):
         for s in d['structures']:
             sns, sname = s['structure'].split(':')
             tags.add(load(os.path.join(data, sns, 'worldgen/structure', sname + '.json'))['biomes'])
+    for name, (like, salt, chosen) in DRY_SETS.items():
+        ns, short = name.split('/')
+        spacing, separation = SETS[like]
+        place = {'type': 'minecraft:random_spread', 'salt': salt, 'separation': separation, 'spacing': spacing,
+                 'spread_type': 'triangular',
+                 'horizon:exclusion_zone': {'other_sets': list(before), 'chunk_count': APART, 'their_zones': False}}
+        before.append('%s:%s' % (ns, short))
+        for structure in chosen:
+            d = load(os.path.join(data, ns, 'worldgen/structure', structure + '.json'))
+            d['biomes'] = '#%s:dry' % ns
+            save(os.path.join(data, ns, 'worldgen/structure', 'dry_' + structure + '.json'), d)
+        save(os.path.join(data, ns, 'worldgen/structure_set', short + '.json'), {
+            'placement': place,
+            'structures': [{'structure': '%s:dry_%s' % (ns, s), 'weight': w} for s, w in chosen.items()]})
+    save(os.path.join(data, 'generatormods/tags/worldgen/biome/dry.json'),
+         {'values': DRY + [{'id': b, 'required': False} for b in DRY_MODDED]})
     while tags:
         ns, name = tags.pop()[1:].split(':')
         path = os.path.join(data, ns, 'tags/worldgen/biome', name + '.json')
@@ -118,6 +147,8 @@ def apply(out):
             tags.update(own)
             continue
         d['values'] = biomes(d['values'])
+        if '%s:%s' % (ns, name) in NOT_DRY:
+            d['values'] = [v for v in d['values'] if (v['id'] if isinstance(v, dict) else v) not in DRY + DRY_MODDED]
         save(path, d)
 
 

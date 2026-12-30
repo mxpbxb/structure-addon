@@ -1,14 +1,11 @@
 {
   "values": [
-    "minecraft:badlands",
     "minecraft:bamboo_jungle",
     "minecraft:beach",
     "minecraft:birch_forest",
     "minecraft:cherry_grove",
     "minecraft:dappled_forest",
     "minecraft:dark_forest",
-    "minecraft:desert",
-    "minecraft:eroded_badlands",
     "minecraft:flower_forest",
     "minecraft:forest",
     "minecraft:frozen_peaks",
@@ -40,7 +37,6 @@
     "minecraft:windswept_gravelly_hills",
     "minecraft:windswept_hills",
     "minecraft:windswept_savanna",
-    "minecraft:wooded_badlands",
     {
       "id": "biomesoplenty:auroral_garden",
       "required": false
@@ -67,10 +63,6 @@
     },
     {
       "id": "biomesoplenty:dead_forest",
-      "required": false
-    },
-    {
-      "id": "biomesoplenty:dryland",
       "required": false
     },
     {
@@ -123,10 +115,6 @@
     },
     {
       "id": "biomesoplenty:lily_field",
-      "required": false
-    },
-    {
-      "id": "biomesoplenty:lush_desert",
       "required": false
     },
     {
@@ -263,14 +251,6 @@
     },
     {
       "id": "biomesoplenty:volcano",
-      "required": false
-    },
-    {
-      "id": "biomesoplenty:wasteland",
-      "required": false
-    },
-    {
-      "id": "biomesoplenty:wasteland_steppe",
       "required": false
     },
     {

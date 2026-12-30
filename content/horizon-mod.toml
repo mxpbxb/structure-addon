@@ -1,6 +1,6 @@
 id = "structure_addon"
 name = "Structure Add-on"
-version = "0.5.0"
+version = "0.5.1"
 description = "Horizon port of Underground Biomes Constructs (rare underground stone strata with additional irregular clusters in stone biomes), Recurrent Complex, Ancient Structures and Generatormods (surface structures, walls, cities and ruins; underground cities and dungeons) and Wild Caves (cave decoration, miner camps, ore veins but no diamond ones). Data only."
 authors = ["Exterminator Jeff & Zeno410 (Underground Biomes)", "Ivorius (Recurrent Complex)", "DevDyna (Wild Caves)", "TheGoldenWorld (Ancient Structures)", "formivore and template authors (Generatormods)", "mxpbxb (Horizon port)"]
 api = "0.2"

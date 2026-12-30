@@ -17,7 +17,6 @@
     "minecraft:sparse_jungle",
     "minecraft:taiga",
     "minecraft:windswept_forest",
-    "minecraft:wooded_badlands",
     {
       "id": "biomesoplenty:auroral_garden",
       "required": false

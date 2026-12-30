@@ -1,0 +1,36 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 731400939,
+    "separation": 48,
+    "spacing": 128,
+    "spread_type": "triangular",
+    "horizon:exclusion_zone": {
+      "other_sets": [
+        "minecraft:villages",
+        "reccomplex:surface",
+        "generatormods:surface",
+        "generatormods:great_walls",
+        "generatormods:ca_ruins",
+        "generatormods:walled_cities",
+        "ancientstructures:german_buildings",
+        "ancientstructures:japanese_buildings",
+        "ancientstructures:mayan_buildings",
+        "ancientstructures:roman_buildings",
+        "generatormods:dry_walls"
+      ],
+      "chunk_count": 4,
+      "their_zones": false
+    }
+  },
+  "structures": [
+    {
+      "structure": "generatormods:dry_city_sandstone_city",
+      "weight": 2
+    },
+    {
+      "structure": "generatormods:dry_city_ruined_sandstone_city",
+      "weight": 1
+    }
+  ]
+}
